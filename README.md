@@ -2,33 +2,33 @@
 • Custom E-Ink Paper Firmware for ATS-Mini V4 (ESP32-S3 + SI4732): 30 kHz - 108 MHz, EIBI-500 + 500 User Slots, 0.1 dB RF Radar, 7 Themes, Attenuator/MAX+90
 # ATS-Mini V4 — Paper E-Ink & RF Lab Firmware (`UA1222SWL`)
 
-Авторская прошивка с уникальной имитацией электронной бумаги (**E-Ink Paper Simulation**) и расширенными возможностями приёма для карманного приёмника **ATS-Mini V4 (ESP32-S3 + SI4732 + ST7789 320×170)**.
+Custom open-source firmware featuring a unique **E-Ink Paper Display Simulation** and extended RF capabilities for the **ATS-Mini V4** pocket receiver (**ESP32-S3 + SI4732 + ST7789 320×170**).
 
-- **Разработчик:** Алексеев Артём (2014 г.р.)
-- **Позывной / QTH:** `UA1222SWL` // `KO59` (Санкт-Петербург)
-
----
-
-## Ключевые возможности прошивки
-
-- **Режим электронной бумаги E-Ink:** высококонтрастная отрисовка с настраиваемой волновой вспышкой очистки экрана (`1s` – `10m` или `OFF`) и опциональным эффектом гостинга (`E-Ink Ghosting Trails`).
-- **7 цветовых тем оформления:** `E-INK PAPER`, `E-INK DARK`, `DEFAULT`, `FOREST`, `CYBERPUNK`, `NEON`, `AMBER-CRT`.
-- **Сплошное перекрытие `30 кГц – 108 МГц`:** ДВ (`LW`), СВ (`MW`), весь КВ (`SW`), Си-Би (`CB`), УКВ (`OIRT`), FM (`64–108 МГц`) и метровый ТВ-диапазон (`VHF-TV 30–66 МГц`) с имитацией живого аналогового ТВ-«снега».
-- **Банк памяти на 1 000 ячеек (`CH-0001` – `CH-1000`):**
-  - `CH-0001` – `CH-0500`: предзагруженные реальные КВ/СВ/ДВ/служебные частоты из базы **EIBI** (без FM).
-  - `CH-0501` – `CH-1000`: 500 свободных слотов во флеш-памяти ESP32-S3 для сохранения собственных частот и модуляций (короткий клик — загрузка, удержание — запись).
-- **Антирадар / RF Peak Detector (`RDR`):** высокоскоростной опрос дельты напряжённости поля с разрешением **`0.1 dB`** (`-0.1 dB` … `+35.0 dB`), фиксацией максимума `PEAK` и сбросом по клику.
-- **Полное управление входным трактом SI4732:**
-  - Аппаратный аттенюатор и разгон ПЧ: `AUTO`, `MAX+90`, `ATT-6`, `ATT-12`, `ATT-18`, `ATT-26`.
-  - Селектор согласования антенны: `AUTO`, `50R-SW`, `75R-FM`, `HiZ-10k`.
-  - Все полосы пропускания фильтров ПЧ + панорамный режим `20.0M` и живой график `1s RSSI LOG`.
-- **Декодер FM RDS (`PS` + `RT`)** и **вкладка `About & Experimental Lab`** с персональной QR-визиткой и экспериментальными переключателями (`Turbo DX Gain`, `Raw FM Audio 0-DeEmphasis`, `Force FM Stereo Blend`, `E-Ink Ghosting`).
+- **Developer:** Artem Alekseev (born 2014)
+- **Callsign / QTH:** `UA1222SWL` // `KO59` (Saint Petersburg, Russia)
 
 ---
 
-## Быстрая прошивка (готовый `.bin`)
+## Key Features
 
-1. Скачайте готовый файл **`ATS-Mini-EInk-FULL-0x0.bin`** из раздела **[Releases](../../releases)**.
-2. Откройте в Google Chrome или Microsoft Edge веб-прошивальщик **[ESP Web Tool (espressif.github.io/esptool-js)](https://github.io "ESP Web Tool")**.
-3. Подключите **ATS-Mini V4** по USB-C, нажмите **Connect**.
-4. Укажите адрес **`0x0`**, выберите файл **`ATS-Mini-EInk-FULL-0x0.bin`** и нажмите **Program**.
+- **E-Ink Paper UI Simulation:** High-contrast paper-like rendering with configurable waveform full-screen refresh flashes (`1s` – `10m` or `OFF`) and optional **E-Ink Ghosting Trails**.
+- **7 Built-in UI Themes:** `E-INK PAPER`, `E-INK DARK`, `DEFAULT`, `FOREST`, `CYBERPUNK`, `NEON`, and `AMBER-CRT`.
+- **Continuous Coverage (`30 kHz – 108 MHz`):** Seamless tuning across `LW`, `MW`, full `SW`, `CB`, `OIRT`, `FM (64–108 MHz)`, and `VHF-TV (30–66 MHz)` with simulated analog TV static snow.
+- **1,000-Channel Memory Bank (`CH-0001` – `CH-1000`):**
+  - `CH-0001` – `CH-0500`: Preloaded real-world LW/MW/SW/utility frequencies from the **EIBI** database (SW/MW/LW only, no FM).
+  - `CH-0501` – `CH-1000`: 500 empty user slots stored in ESP32-S3 NVS flash (short click to load, long hold to overwrite/save current frequency and mode).
+- **Anti-Radar / RF Peak Detector (`RDR`):** High-speed field-strength delta meter with **`0.1 dB` resolution** (`-0.1 dB` to `+35.0 dB`), `PEAK` hold indicator, and one-click reset.
+- **Full SI4732 Front-End & IF Control:**
+  - Hardware Attenuator & IF Gain modes: `AUTO`, `MAX+90`, `ATT-6`, `ATT-12`, `ATT-18`, `ATT-26`.
+  - Antenna Impedance Matching selector: `AUTO`, `50R-SW`, `75R-FM`, `HiZ-10k`.
+  - Full IF filter bandwidth selection + `20.0M` span mode and live `1s RSSI LOG` chart.
+- **FM RDS Decoder (`PS` + `RT`)** & **`About & Experimental Lab`:** Built-in QR operator card and live toggles for `Turbo DX Gain`, `Raw FM Audio (0-DeEmphasis)`, `Force FM Stereo Blend`, and `E-Ink Ghosting Trails`.
+
+---
+
+## Quick Flashing (Pre-built Binary)
+
+1. Download **`ATS-Mini-EInk-FULL-0x0.bin`** from the **[Releases](../../releases)** page.
+2. Open **[ESP Web Tool (espressif.github.io/esptool-js)](https://github.io "ESP Web Tool")** in Chrome or Edge.
+3. Connect your **ATS-Mini V4** via USB-C and click **Connect**.
+4. Set flash address to **`0x0`**, select **`ATS-Mini-EInk-FULL-0x0.bin`**, and click **Program**.
